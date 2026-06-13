@@ -1,0 +1,17 @@
+{
+  "name": "library-management-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Library Management System - Vercel deployment",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python -m http.server 3000",
+    "start": "python -m http.server 3000"
+  },
+  "keywords": [
+    "library",
+    "management",
+    "system"
+  ],
+  "author": "",
+  "license": "ISC"
+}

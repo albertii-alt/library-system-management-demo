@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Demo Notice Banner - Upper Left Corner -->
+  <div class="demo-banner">
+    <div class="demo-banner-content">
+      <span class="demo-badge">🧪 DEMO</span>
+      <span class="demo-text">Local Storage Mode</span>
+      <button class="demo-info-btn" onclick="toggleDemoInfo()">ℹ️</button>
+    </div>
+    <div id="demoInfo" class="demo-info" style="display: none;">
+      <ul>
+        <li><strong>📦 Local Storage:</strong> All data is stored in your browser, not on a server</li>
+        <li><strong>🔄 Persistent:</strong> Your data stays saved across sessions</li>
+        <li><strong>⚠️ Browser-specific:</strong> Data won't sync across different browsers or devices</li>
+        <li><strong>🗑️ Note:</strong> This is for demonstration purposes only. Clearing browser cache will erase all data</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>📚 Library Management</h1>
+
+    <!-- 🔘 Dark Mode Toggle -->
+    <!-- Dark Mode Toggle -->
+<label class="switch">
+  <span class="sun">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <g fill="#ffd43b">
+        <circle r="5" cy="12" cx="12"></circle>
+        <path d="m21 13h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm-17 0h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm13.66-5.66a1 1 0 0 1 -.66-.29 1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.41l-.71.71a1 1 0 0 1 -.75.29zm-12.02 12.02a1 1 0 0 1 -.71-.29 1 1 0 0 1 0-1.41l.71-.66a1 1 0 0 1 1.41 1.41l-.71.71a1 1 0 0 1 -.7.24zm6.36-14.36a1 1 0 0 1 -1-1v-1a1 1 0 0 1 2 0v1a1 1 0 0 1 -1 1zm0 17a1 1 0 0 1 -1-1v-1a1 1 0 0 1 2 0v1a1 1 0 0 1 -1 1zm-5.66-14.66a1 1 0 0 1 -.7-.29l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41 1 1 0 0 1 -.71.29zm12.02 12.02a1 1 0 0 1 -.7-.29l-.66-.71a1 1 0 0 1 1.36-1.36l.71.71a1 1 0 0 1 0 1.41 1 1 0 0 1 -.71.24z"></path>
+      </g>
+    </svg>
+  </span>
+  <span class="moon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+      <path d="m223.5 32c-123.5 0-223.5 100.3-223.5 224s100 224 223.5 224c60.6 0 115.5-24.2 155.8-63.4 5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6-96.9 0-175.5-78.8-175.5-176 0-65.8 36-123.1 89.3-153.3 6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path>
+    </svg>
+  </span>   
+  <input type="checkbox" id="darkModeToggle" class="input">
+  <span class="slider"></span>
+</label>
+
+
+    <div class="app-layout">
+      <!-- ===== Left Menu ===== -->
+      <div class="menu-section menu">
+        <button onclick="showForm('addBook')">1. Add Book</button>
+        <button onclick="showForm('addMember')">2. Register Member</button>
+        <button onclick="showForm('borrowBook')">3. Borrow Book</button>
+        <button onclick="showForm('returnBook')">4. Return Book</button>
+        <button onclick="showList('books')">5. Show Books</button>
+        <button onclick="showList('members')">6. Show Members</button>
+        <button onclick="exitSystem()">7. Exit</button>
+      </div>
+
+      <!-- ===== Right Form Panel ===== -->
+      <div class="form-section-wrapper">
+        <!-- Forms (unchanged) -->
+        <div id="addBook" class="form-section">
+          <div class="btn-wrapper"><div class="back-btn" onclick="collapseForm()"><</div></div>
+          <h3>Add Book</h3>
+          <input type="text" id="bookTitle" placeholder="Book Title">
+          <input type="text" id="bookAuthor" placeholder="Author">
+          <button onclick="addBook()">Add</button>
+        </div>
+
+        <div id="addMember" class="form-section">
+          <div class="btn-wrapper"><div class="back-btn" onclick="collapseForm()"><</div></div>
+          <h3>Register Member</h3>
+          <input type="text" id="memberName" placeholder="Member Name">
+          <select id="memberType">
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+          </select>
+          <button onclick="addMember()">Register</button>
+        </div>
+
+        <div id="borrowBook" class="form-section">
+          <div class="btn-wrapper"><div class="back-btn" onclick="collapseForm()"><</div></div>
+          <h3>Borrow Book</h3>
+          <label for="borrowMember">Select Member:</label>
+          <select id="borrowMember"></select>
+          <label for="borrowTitle">Select Book:</label>
+          <select id="borrowTitle"></select>
+          <button onclick="borrowBook()">Borrow</button>
+        </div>
+
+        <div id="returnBook" class="form-section">
+          <div class="btn-wrapper"><div class="back-btn" onclick="collapseForm()"><</div></div>
+          <h3>Return Book</h3>
+          <label for="returnMember">Select Member:</label>
+          <select id="returnMember" onchange="loadBorrowedBooks()"></select>
+          <label for="returnTitle">Select Book:</label>
+          <select id="returnTitle"></select>
+          <button onclick="returnBook()">Return</button>
+        </div>
+
+        <div id="booksOutput" class="form-section">
+          <div class="btn-wrapper"><div class="back-btn" onclick="collapseForm()"><</div></div>
+          <h3>Books</h3>
+          <ul id="booksList" class="list"></ul>
+        </div>
+
+        <div id="membersOutput" class="form-section">
+          <div class="btn-wrapper"><div class="back-btn" onclick="collapseForm()"><</div></div>
+          <h3>Members</h3>
+          <ul id="membersList" class="list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
